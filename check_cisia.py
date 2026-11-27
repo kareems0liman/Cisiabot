@@ -1,5 +1,4 @@
 import os
-import time
 import requests
 from bs4 import BeautifulSoup
 
@@ -11,7 +10,7 @@ def send_telegram(message):
     api_url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
     requests.post(api_url, data={"chat_id": CHAT_ID, "text": message}, timeout=15)
 
-def check_once():
+def main():
     headers = {"User-Agent": "Mozilla/5.0"}
     response = requests.get(URL, headers=headers, timeout=20)
     response.raise_for_status()
@@ -37,17 +36,8 @@ def check_once():
         msg = "CENT@HOME seats are AVAILABLE!\n\n" + "\n\n".join(matches) + f"\n\nBook here: {URL}"
         send_telegram(msg)
         print("Alert sent!")
-        return True
     else:
         print("No CENT@HOME seats available right now.")
-        return False
-
-def main():
-    for i in range(5):
-        if check_once():
-            break
-        if i < 4:
-            time.sleep(120)
 
 if __name__ == "__main__":
     main()
