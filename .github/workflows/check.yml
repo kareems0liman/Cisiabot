@@ -2,7 +2,7 @@ name: CISIA CENT@HOME Checker
 
 on:
   schedule:
-    - cron: "*/2 * * * *"
+    - cron: "*/5 7-18 * * *"
   workflow_dispatch:
 
 jobs:
