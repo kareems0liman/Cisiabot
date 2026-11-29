@@ -25,7 +25,7 @@ def main():
 
         fmt, university, _, city, deadline, seats, state, exam_date = cols[:8]
 
-        if "CENT@HOME" in fmt.upper() and "AVAILABLE SEATS" in state.upper():
+        if "CENT@HOME" in fmt.upper() and "NOT LONGER AVAILABLE" in state.upper():
             matches.append(
                 f"University: {university} ({city})\n"
                 f"Exam Date: {exam_date}\n"
